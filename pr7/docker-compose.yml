@@ -8,6 +8,8 @@ services:
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
     ports:
       - "8000:8000"
+    volumes:
+      - ./db.sqlite3:/app/db.sqlite3
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/')"]
       interval: 30s

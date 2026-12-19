@@ -10,7 +10,10 @@
 <nav class="navbar navbar-dark bg-primary shadow-sm">
     <div class="container">
         <span class="navbar-brand mb-0 h1">API-интеграции</span>
-        <a class="btn btn-outline-light btn-sm" href="/admin/">Админ-панель</a>
+        <div class="d-flex gap-2">
+            <a class="btn btn-light btn-sm" href="{% url 'export_data' %}">Экспорт JSON</a>
+            <a class="btn btn-outline-light btn-sm" href="/admin/">Админ-панель</a>
+        </div>
     </div>
 </nav>
 

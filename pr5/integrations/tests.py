@@ -31,3 +31,10 @@ class IntegrationTests(TestCase):
         self.assertEqual(stats["successful"], 1)
         self.assertEqual(stats["success_rate"], 50.0)
         self.assertEqual(stats["average_duration_ms"], 30.0)
+
+    def test_export_download(self):
+        response = self.client.get("/export/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "application/zip")
+        self.assertIn("api_tracker_export.zip", response["Content-Disposition"])

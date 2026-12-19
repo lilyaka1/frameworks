@@ -11,15 +11,34 @@
 - `pr1` — базовые структуры и операции с сервисами;
 - `pr2` — dataclass-модели и реестр;
 - `pr3` — ООП-модель предметной области;
-- `pr5` — Django-проект с моделями и страницей учета;
-- `pr6` — место для следующего этапа на базе Django-проекта `pr5`.
+- `pr5` — Django-проект с моделями, страницей учета и экспортом;
+- `pr6` — REST API, frontend и интеграционные тесты;
+- `pr7` — деплой Django через Docker Compose и Gunicorn;
+- `pr8` — production-конфигурация, безопасность и мониторинг;
+- `pr9` — требования, план разработки, риски и масштабирование;
+- `pr10` — административная панель Django и ORM;
+- `pr11` — Django Forms и пользовательские операции;
+- `pr12` — контрольная точка и комплексная проверка;
+- `pr13` — представления на основе классов, пагинация и CBV;
+- `pr14` — пользователи, аутентификация и ограничение доступа.
 
-Запуск `pr5`:
+Запуск Django-практики локально:
 
-```bash
-cd pr5
+```powershell
+cd pr6
 python -m venv .venv
-source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo
 python manage.py runserver
+```
+
+Для `pr7`, `pr8` и `pr9` используйте те же команды смены папки, миграции,
+`seed_demo` и запуска Django. Docker-практики запускаются из собственной папки:
+
+```powershell
+Copy-Item .env.example .env
+# задайте случайный DJANGO_SECRET_KEY в .env
+docker compose up --build -d
 ```
